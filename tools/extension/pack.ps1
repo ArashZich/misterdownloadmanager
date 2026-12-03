@@ -17,6 +17,9 @@ $out = Join-Path (Join-Path $root "target") "extension"
 $cargo = Get-Content (Join-Path $root "Cargo.toml") -Raw
 $version = [regex]::Match($cargo, '(?m)^version\s*=\s*"([^"]+)"').Groups[1].Value
 if (-not $version) { throw "no version in Cargo.toml" }
+# Our fork's builds (FORK.md): 0.5.3-arash.1 goes into the manifests as 0.5.3.1. The extension
+# compares only major.minor with the app (background.js older()), so they still match.
+if ($version -match '^(\d+\.\d+\.\d+)-arash\.(\d+)$') { $version = "$($Matches[1]).$($Matches[2])" }
 # The stores take one to four dot-separated numbers only (no "-rc.1").
 if ($version -notmatch '^\d+(\.\d+){0,3}$') { throw "version ${version}: browsers take only numbers like 1.2.3" }
 foreach ($kind in "chromium", "firefox", "safari") {
