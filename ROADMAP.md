@@ -779,6 +779,11 @@ Everything below ships together, in version 0.6.0, the next release.
   the menu bar's menus and their submenus close with the window, hidden to the notification area
   or minimized, instead of staying over other programs (from
   [#2016](https://github.com/anefzaoui/misterdownloadmanager/pull/2016))
+- ✅ Torrents: a session keeps uTP when the port it picked is taken for UDP at the last moment
+  (it tries another port instead of going on over TCP alone), and on Windows the pick no longer
+  runs into ranges the system keeps or a port another session holds (from
+  [#1607](https://github.com/anefzaoui/misterdownloadmanager/pull/1607), fixes
+  [#1589](https://github.com/anefzaoui/misterdownloadmanager/issues/1589))
 - ✅ Linux (X11 and XWayland): a window brought back from the taskbar or the tray no longer
   hides itself again with Minimize to the notification area on: a Minimize is confirmed a
   moment later, and a stale "minimized" reading after a restore is ignored
