@@ -130,10 +130,16 @@ dpkg-deb --root-owner-group --build "$deb" "$dist/$name.deb"
 # .rpm, from the same tree (nothing is compiled by rpmbuild).
 rpm="$stage/rpm"
 mkdir -p "$rpm"/{BUILD,RPMS,SOURCES,SPECS,SRPMS}
+# rpm takes no "-" in Version: our fork's 0.5.3-arash.1 (FORK.md) becomes 0.5.3, release
+# 1.arash.1, which rpm sorts after upstream's 0.5.3-1 (as dpkg sorts the .deb).
+rpm_version="$version" rpm_release=1
+if [[ "$version" =~ ^([0-9]+\.[0-9]+\.[0-9]+)-(arash\.[0-9]+)$ ]]; then
+  rpm_version="${BASH_REMATCH[1]}" rpm_release="1.${BASH_REMATCH[2]}"
+fi
 cat > "$rpm/SPECS/mdm.spec" <<EOF
 Name: misterdownloadmanager
-Version: $version
-Release: 1
+Version: $rpm_version
+Release: $rpm_release
 Summary: Download manager
 License: GPL-3.0-or-later
 URL: https://github.com/anefzaoui/misterdownloadmanager
